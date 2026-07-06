@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nirmala Matha Central School - IT Complaint Register</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f4f7fc;
+}
+
+header{
+background:linear-gradient(135deg,#003366,#0055aa);
+color:white;
+padding:25px;
+text-align:center;
+box-shadow:0 4px 15px rgba(0,0,0,.2);
+}
+
+header h1{
+font-size:32px;
+}
+
+header p{
+opacity:.9;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:25px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+margin-bottom:25px;
+}
+
+.card h2{
+color:#003366;
+margin-bottom:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+}
+
+input,select,textarea{
+width:100%;
+padding:12px;
+border:1px solid #ddd;
+border-radius:10px;
+outline:none;
+font-size:14px;
+}
+
+input:focus,select:focus,textarea:focus{
+border-color:#0055aa;
+}
+
+.btn{
+background:#0055aa;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:10px;
+cursor:pointer;
+font-weight:600;
+transition:.3s;
+}
+
+.btn:hover{
+background:#003366;
+}
+
+.admin-btn{
+background:#28a745;
+}
+
+.admin-btn:hover{
+background:#1f7a34;
+}
+
+.table-container{
+overflow:auto;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+table th{
+background:#003366;
+color:white;
+padding:12px;
+}
+
+table td{
+padding:10px;
+border-bottom:1px solid #eee;
+}
+
+.priority-high{
+background:#ff4d4d;
+color:white;
+padding:5px 10px;
+border-radius:20px;
+}
+
+.priority-medium{
+background:#ff9800;
+color:white;
+padding:5px 10px;
+border-radius:20px;
+}
+
+.priority-low{
+background:#28a745;
+color:white;
+padding:5px 10px;
+border-radius:20px;
+}
+
+.status-open{
+color:#ff4d4d;
+font-weight:bold;
+}
+
+.status-progress{
+color:#ff9800;
+font-weight:bold;
+}
+
+.status-closed{
+color:#28a745;
+font-weight:bold;
+}
+
+.hidden{
+display:none;
+}
+
+.login-box{
+max-width:400px;
+margin:auto;
+}
+
+.footer{
+text-align:center;
+padding:20px;
+color:#777;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Nirmala Matha Central School</h1>
+<p>IT Complaint Register System</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Register IT Complaint</h2>
+
+<form id="complaintForm">
+
+<div class="grid">
+
+<div>
+<label>Teacher Name</label>
+<input type="text" id="teacherName" required>
+</div>
+
+<div>
+<label>Class</label>
+<select id="className" required>
+<option value="">Select Class</option>
+<option>PRE-KG</option>
+<option>LKG</option>
+<option>UKG</option>
+<option>I</option>
+<option>II</option>
+<option>III</option>
+<option>IV</option>
+<option>V</option>
+<option>VI</option>
+<option>VII</option>
+<option>VIII</option>
+<option>IX</option>
+<option>X</option>
+<option>XI</option>
+<option>XII</option>
+</select>
+</div>
+
+<div>
+<label>Division</label>
+<select id="division" required>
+<option value="">Select</option>
+<option>A</option>
+<option>B</option>
+<option>C</option>
+<option>D</option>
+<option>E</option>
+<option>F</option>
+<option>G</option>
+</select>
+</div>
+
+<div>
+<label>Complaint Type</label>
+<select id="complaintType" onchange="showOtherField()" required>
+<option value="">Select Complaint</option>
+<option>Extramarks not working</option>
+<option>Teachers & Student Folder Issue</option>
+<option>Network Issue</option>
+<option>Smart Board Not Working</option>
+<option>Other</option>
+</select>
+</div>
+
+</div>
+
+<div style="margin-top:15px;">
+<textarea id="otherComplaint" class="hidden" placeholder="Enter complaint details"></textarea>
+</div>
+
+<br>
+
+<button class="btn" type="submit">
+Submit Complaint
+</button>
+
+<button type="button" class="btn admin-btn" onclick="showAdminLogin()">
+Admin Login
+</button>
+
+</form>
+</div>
+
+<div id="adminLogin" class="card hidden">
+<div class="login-box">
+<h2>Admin Login</h2>
+
+<input type="text" id="username" placeholder="Username">
+<br><br>
+<input type="password" id="password" placeholder="Password">
+<br><br>
+
+<button class="btn" onclick="loginAdmin()">
+Login
+</button>
+</div>
+</div>
+
+<div id="adminPanel" class="card hidden">
+<h2>Admin Dashboard</h2>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Teacher</th>
+<th>Class</th>
+<th>Division</th>
+<th>Complaint</th>
+<th>Priority</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="complaintTable"></tbody>
+</table>
+</div>
+</div>
+
+</div>
+
+<div class="footer">
+© Nirmala Matha Central School | IT Complaint Register
+</div>
+
+<script>
+
+function showOtherField(){
+let type=document.getElementById("complaintType").value;
+let other=document.getElementById("otherComplaint");
+
+if(type==="Other"){
+other.classList.remove("hidden");
+other.required=true;
+}else{
+other.classList.add("hidden");
+other.required=false;
+}
+}
+
+let complaints=JSON.parse(localStorage.getItem("nmcsComplaints")) || [];
+
+document.getElementById("complaintForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let complaintType=document.getElementById("complaintType").value;
+
+if(complaintType==="Other"){
+complaintType=document.getElementById("otherComplaint").value;
+}
+
+let complaint={
+teacher:document.getElementById("teacherName").value,
+className:document.getElementById("className").value,
+division:document.getElementById("division").value,
+complaint:complaintType,
+priority:"Medium",
+status:"Open"
+};
+
+complaints.push(complaint);
+
+localStorage.setItem(
+"nmcsComplaints",
+JSON.stringify(complaints)
+);
+
+alert("Complaint Submitted Successfully");
+
+document.getElementById("complaintForm").reset();
+
+});
+
+function showAdminLogin(){
+document.getElementById("adminLogin").classList.remove("hidden");
+}
+
+function loginAdmin(){
+
+let user=document.getElementById("username").value;
+let pass=document.getElementById("password").value;
+
+if(user==="admin" && pass==="nmcs@admin"){
+document.getElementById("adminPanel").classList.remove("hidden");
+loadComplaints();
+}else{
+alert("Invalid Login");
+}
+}
+
+function loadComplaints(){
+
+let table=document.getElementById("complaintTable");
+
+table.innerHTML="";
+
+complaints.forEach((c,index)=>{
+
+table.innerHTML+=`
+<tr>
+<td>${c.teacher}</td>
+<td>${c.className}</td>
+<td>${c.division}</td>
+<td>${c.complaint}</td>
+
+<td>
+<select onchange="changePriority(${index},this.value)">
+<option ${c.priority=="High"?"selected":""}>High</option>
+<option ${c.priority=="Medium"?"selected":""}>Medium</option>
+<option ${c.priority=="Low"?"selected":""}>Low</option>
+</select>
+</td>
+
+<td>
+<select onchange="changeStatus(${index},this.value)">
+<option ${c.status=="Open"?"selected":""}>Open</option>
+<option ${c.status=="In Progress"?"selected":""}>In Progress</option>
+<option ${c.status=="Closed"?"selected":""}>Closed</option>
+</select>
+</td>
+</tr>
+`;
+});
+
+}
+
+function changePriority(index,value){
+complaints[index].priority=value;
+localStorage.setItem("nmcsComplaints",JSON.stringify(complaints));
+}
+
+function changeStatus(index,value){
+complaints[index].status=value;
+localStorage.setItem("nmcsComplaints",JSON.stringify(complaints));
+}
+
+</script>
+
+</body>
+</html>
